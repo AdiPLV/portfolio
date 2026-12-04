@@ -25,24 +25,24 @@ const technicalSkills = [
 
 const ojtExperiences = [
   {
-    name: "BATSU",
+    name: "BSU Nasugbu",
     image: "/ojt/BATSU.png",
-    description: "Add your BATSU OJT experience paragraph here.",
-  },
-  {
-    name: "LCUP",
-    image: "/ojt/LCUP.jpg",
-    description: "Add your LCUP OJT experience paragraph here.",
-  },
-  {
-    name: "LPUB",
-    image: "/ojt/LPUB.png",
-    description: "Add your LPUB OJT experience paragraph here.",
+    description: "From orienting to guiding the Faculty in an immersive Virtual Reality Training.",
   },
   {
     name: "DLSU Benilde",
+    image: "/ojt/LCUP.jpg",
+    description: "Market and promotion of Ediphi modules to DLSU clients.",
+  },
+  {
+    name: "LPU Batangas",
+    image: "/ojt/LPUB.png",
+    description: "Providing technical support and guidance to students in Virtual Reality Training.",
+  },
+  {
+    name: "LPU Cavite",
     image: "/ojt/LPUC.png",
-    description: "Add your LPUC OJT experience paragraph here.",
+    description: "Providing technical support and guidance to students in Virtual Reality Training.",
   },
 ];
 
@@ -140,7 +140,7 @@ export default function Page() {
       <section className="experience-section" id="experience">
         <div className="section-heading">
           <p className="section-label">OJT Experience</p>
-          <h2>Learning beyond the classroom.</h2>
+          <h2>Train, Above and Beyond!</h2>
         </div>
 
         <OjtExperienceGallery experiences={ojtExperiences} />
@@ -223,22 +223,36 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="contact-card" id="contact">
-        <div>
-          <p className="section-label">Contact</p>
-          <h2>Open for OJT opportunities and collaboration.</h2>
+      <footer className="contact-card" id="contact">
+        <div className="contact-main">
+          <div className="contact-copy">
+            <p className="section-label">Let’s connect</p>
+            <h2>Have an opportunity or idea in mind?</h2>
+            <p className="contact-note">
+              I’m open to OJT opportunities, collaboration, and projects that make a difference.
+            </p>
+          </div>
+
+          <div className="contact-actions">
+            <a className="button button-solid" href="mailto:jeremyadriancacho1@gmail.com">
+              jeremyadriancacho1@gmail.com <span aria-hidden="true">↗</span>
+            </a>
+            <a className="button button-ghost" href="https://github.com/AdiPLV" target="_blank" rel="noreferrer">
+              Visit my GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
-        <div className="contact-actions">
-          <a className="button button-solid" href="mailto:jeremyadriancacho1@gmail.com">
-            jeremyadriancacho1@gmail.com
+        <div className="contact-bottom">
+          <a className="footer-brand" href="#top" aria-label="Jeremy Adrian Cacho, back to top">
+            JAC<span>.</span>
           </a>
-          <a className="button button-ghost" href="https://github.com/AdiPLV" target="_blank" rel="noreferrer">
-            GitHub
+          <p>Thanks for stopping by.</p>
+          <a className="back-to-top" href="#top">
+            Back to top <span aria-hidden="true">↑</span>
           </a>
-         
         </div>
-      </section>
+      </footer>
     </main>
   );
 }

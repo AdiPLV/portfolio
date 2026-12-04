@@ -928,20 +928,126 @@ h1 {
 .contact-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 20px;
-  align-items: center;
-  min-height: calc(100svh - 28px);
-  margin-top: 0;
-  align-content: center;
+  grid-template-columns: 1fr;
+  gap: clamp(52px, 10vh, 100px);
+  min-height: min(680px, calc(100svh - 56px));
+  margin-top: 48px;
+  align-content: space-between;
+  overflow: hidden;
   border-radius: 28px;
-  padding: 32px;
+  padding: clamp(28px, 6vw, 72px);
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(201, 122, 69, 0.13), transparent 34%),
+    linear-gradient(145deg, rgba(30, 28, 26, 0.98), rgba(12, 12, 12, 0.98));
+}
+
+.contact-main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: end;
+}
+
+.contact-copy {
+  max-width: 650px;
+}
+
+.contact-copy .section-label {
+  color: var(--accent-warm);
 }
 
 .contact-card h2 {
-  max-width: 18ch;
+  max-width: 13ch;
+  margin-bottom: 18px;
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.contact-note {
+  max-width: 48ch;
   margin-bottom: 0;
-  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.contact-actions {
+  position: relative;
+  z-index: 1;
+  justify-content: flex-end;
+}
+
+.contact-actions .button {
+  gap: 10px;
+}
+
+.contact-actions .button-solid {
+  background: linear-gradient(135deg, #f1ece6, #d7d0c8);
+  color: #171310;
+  box-shadow: 0 12px 32px rgba(201, 122, 69, 0.15);
+}
+
+.contact-actions .button-ghost {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(241, 236, 230, 0.18);
+}
+
+.contact-actions .button span {
+  color: var(--accent-warm);
+}
+
+.contact-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(241, 236, 230, 0.13);
+}
+
+.footer-brand {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 850;
+  letter-spacing: -0.1em;
+}
+
+.footer-brand span {
+  color: var(--accent-warm);
+}
+
+.contact-bottom p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.back-to-top span {
+  color: var(--accent-warm);
+}
+
+.contact-card::after {
+  top: auto;
+  right: -80px;
+  bottom: -180px;
+  left: auto;
+  width: 440px;
+  height: 360px;
+  background: rgba(201, 122, 69, 0.1);
 }
 
 @media (max-width: 960px) {
@@ -973,6 +1079,15 @@ h1 {
 
   .about-feature {
     min-height: calc(100svh - 28px);
+  }
+
+  .contact-main {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .contact-actions {
+    justify-content: flex-start;
   }
 
   .about-visual {
@@ -1013,6 +1128,26 @@ h1 {
   .contact-card {
     padding: 22px;
     border-radius: 20px;
+  }
+
+  .contact-card {
+    min-height: 0;
+    margin-top: 28px;
+    gap: 52px;
+  }
+
+  .contact-card h2 {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+  }
+
+  .contact-bottom {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .contact-bottom p {
+    order: 1;
+    width: 100%;
   }
 
   .about-copy {
