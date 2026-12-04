@@ -1,3 +1,5 @@
+import OjtExperienceGallery from "../components/OjtExperienceGallery";
+
 const technicalSkills = [
   {
     title: "Languages",
@@ -21,72 +23,72 @@ const technicalSkills = [
   },
 ];
 
-const projectPlaceholders = [
+const ojtExperiences = [
   {
-    id: "p1",
-    title: "PRIS - PDL Web-Based Record Tracking System",
-    description:
-      "Designed and developed a PDL record tracking system that streamlines inmate information management, document processing, and report generation through a centralized web-based platform.",
-    tag: "Capstone Project",
-    url: "https://vcj-production.up.railway.app"
+    name: "BSU Nasugbu",
+    image: "/ojt/BATSU.png",
+    description: "From orienting to guiding the Faculty in an immersive Virtual Reality Training.",
   },
   {
-    id: "p2",
-    title: "Lalamig Shop -  Web-based Store System",
-    description:
-      "A small Python application using Tkinter, PyMySQL, and MatplotlibIt a patient information management system designed to use CRUD to analyze patient vaccination and disease status, supporting data tracking and reporting.",
-    tag: "School Project",
-    url: "https://lalamig.vercel.app/homepage.html"
+    name: "DLSU Benilde",
+    image: "/ojt/LCUP.jpg",
+    description: "Market and promotion of Ediphi modules to DLSU clients.",
   },
   {
-    id: "p3",
-    title: "Project details coming soon",
-    description:
-      "Once you send the projects, each card can show what it does, what you built it with, and what problem it solved.",
-    tag: "Placeholder",
+    name: "LPU Batangas",
+    image: "/ojt/LPUB.png",
+    description: "Providing technical support and guidance to students in Virtual Reality Training.",
+  },
+  {
+    name: "LPU Cavite",
+    image: "/ojt/LPUC.png",
+    description: "Providing technical support and guidance to students in Virtual Reality Training.",
   },
 ];
 
 const certificatePlaceholders = [
   {
     id: "c1",
-    title: "School Certificate",
+    title: "Strategic Project Management:",
     file: "/certificates/cert1.png",
-    description: "Strategic Project Management: Aligning Projects with Organizational Goals",
+    description: "Aligning Projects with Organizational Goals",
   },
   {
     id: "c2",
-    title: "School Certificate",
+    title: "Press Start to Level Up:",
     file: "/certificates/cert2.png",
-    description: "Press Start to Level Up: Best Practices in Game Testing",
+    description: "Best Practices in Game Testing",
   },
   {
     id: "c3",
-    title: "School Certificate",
+    title: "Launch Your Tech Career:",
     file: "/certificates/cert3.png",
-    description: "Launch Your Tech Career: The High-Demand Skillset of a Full Stack Web Developer",
+    description: "The High-Demand Skillset of a Full Stack Web Developer",
   },
   {
     id: "c4",
-    title: "School Certificate",
+    title: "Securing Connections:",
     file: "/certificates/cert4.png",
-    description: "Securing Connections: Strategies for Cybersecurity and Network Operations",
+    description: "Strategies for Cybersecurity and Network Operations",
   },
 ];
 
 export default function Page() {
   return (
-    <main className="page-shell">
+    <main className="page-shell" id="top">
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
 
       <section className="hero">
         <header className="topbar">
-          <div className="brand">Cacho, Jeremy Adrian T.</div>
+          <a className="brand-lockup" href="#top" aria-label="Back to introduction">
+            <span className="brand-mark">JAC</span>
+          </a>
           <nav aria-label="Primary" className="nav-links">
+            <a href="#experience">OJT Experience</a>
+            <a href="#certificates">Certificates</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
           </nav>
         </header>
@@ -102,14 +104,15 @@ export default function Page() {
           </div>
 
           <div className="hero-copy">
-            <p className="eyebrow">Portfolio</p>
-            <h1>Cacho, Jeremy Adrian T.</h1>
-            <p className="subhead">BS Information Technology student</p>
-            <p className="body-copy">
-              An IT student seeking an OJT opportunity where I can apply my
-              knowledge in software development, database management, and system analysis while
-              gaining real-world industry experience.
-            </p>
+            <p className="eyebrow">Portfolio / 2026</p>
+            <h1>Hi! I&apos;m Jeremy Adrian</h1>
+            <p className="subhead">A BS Information Technology student</p>
+
+            <div className="hero-focus" aria-label="Areas of focus">
+              <span>Web development</span>
+              <span>Database systems</span>
+              <span>Creative technology</span>
+            </div>
 
             <div className="meta-stack">
               <span>Pamantasan ng Lungsod ng Valenzuela • College</span>
@@ -134,19 +137,67 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="content-grid content-grid-single" id="about">
-        <article className="section-block about-card">
-          <p className="section-label">About</p>
-          <h2>About me</h2>
+      <section className="experience-section" id="experience">
+        <div className="section-heading">
+          <p className="section-label">OJT Experience</p>
+          <h2>Train, Above and Beyond!</h2>
+        </div>
+
+        <OjtExperienceGallery experiences={ojtExperiences} />
+      </section>
+
+      <section className="certificates-section" id="certificates">
+        <div className="section-heading">
+          <p className="section-label">Certificates</p>
+          <h2>My Certificates</h2>
+        </div>
+
+        <div className="certificate-grid">
+          {certificatePlaceholders.map((certificate) => (
+            <article className="certificate-card" key={certificate.id}>
+              <div className="certificate-preview">
+                <a href={certificate.file} target="_blank" rel="noreferrer">
+                  <img src={certificate.file} alt={certificate.title} className="certificate-img" />
+                </a>
+              </div>
+              <h3>{certificate.title}</h3>
+              <p>{certificate.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-feature" id="about">
+        <div className="about-visual">
+          <img
+            src="/aboutmeselfie.png"
+            alt="Jeremy Cacho taking a photo with a camera"
+            className="about-image"
+          />
+          <span className="about-mark">JAC</span>
+          <span className="about-pill about-pill-one">Web systems</span>
+          <span className="about-pill about-pill-two">Database</span>
+          <span className="about-pill about-pill-three">Creative tech</span>
+          <p className="about-visual-caption">
+            Building useful digital experiences with curiosity and intention.
+          </p>
+        </div>
+
+        <article className="about-copy">
+          <p className="section-label">A little about me</p>
+          <h2>Technology with a human side.</h2>
           <p>
-            I’m a BS Information Technology student focused on software development, database
-            management, and system analysis. I like practical work that is clear, structured, and
-            useful in real settings.
+            I’m Jeremy, a BS Information Technology student who enjoys turning ideas into
+            practical, well-structured systems. I’m especially interested in web development,
+            database management, and the details that make a product easier to use.
           </p>
           <p>
-            I also have experience with projects and seminars that helped me build confidence in
-            web systems, technical problem solving, and collaborative development.
+            From capstone work to collaborative projects, I’m always looking for ways to learn
+            faster, solve problems clearly, and create work that has a real purpose.
           </p>
+          <a className="about-link" href="#contact">
+            Let’s build something useful <span aria-hidden="true">↗</span>
+          </a>
         </article>
       </section>
 
@@ -172,75 +223,36 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="projects-section" id="projects">
-        <div className="section-heading">
-          <p className="section-label">Projects</p>
-          <h2>Recent Work</h2>
+      <footer className="contact-card" id="contact">
+        <div className="contact-main">
+          <div className="contact-copy">
+            <p className="section-label">Let’s connect</p>
+            <h2>Have an opportunity or idea in mind?</h2>
+            <p className="contact-note">
+              I’m open to OJT opportunities, collaboration, and projects that make a difference.
+            </p>
+          </div>
+
+          <div className="contact-actions">
+            <a className="button button-solid" href="mailto:jeremyadriancacho1@gmail.com">
+              jeremyadriancacho1@gmail.com <span aria-hidden="true">↗</span>
+            </a>
+            <a className="button button-ghost" href="https://github.com/AdiPLV" target="_blank" rel="noreferrer">
+              Visit my GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
-        <div className="project-grid">
-          {projectPlaceholders.map((project) =>
-            project.url ? (
-              <a
-                className="project-card"
-                key={project.id}
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open ${project.title} in a new tab`}
-              >
-                <span className="project-tag">{project.tag}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-              </a>
-            ) : (
-              <article className="project-card" key={project.id}>
-                <span className="project-tag">{project.tag}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-              </article>
-            )
-          )}
-        </div>
-      </section>
-
-      <section className="certificates-section" id="certificates">
-        <div className="section-heading">
-          <p className="section-label">Certificates</p>
-          <h2>My Certificates</h2>
-        </div>
-
-        <div className="certificate-grid">
-          {certificatePlaceholders.map((certificate) => (
-            <article className="certificate-card" key={certificate.id}>
-              <div className="certificate-preview">
-                <a href={certificate.file} target="_blank" rel="noreferrer">
-                  <img src={certificate.file} alt={certificate.title} className="certificate-img" />
-                </a>
-              </div>
-              <h3>{certificate.title}</h3>
-              <p>{certificate.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="contact-card" id="contact">
-        <div>
-          <p className="section-label">Contact</p>
-          <h2>Open for OJT opportunities and collaboration.</h2>
-        </div>
-
-        <div className="contact-actions">
-          <a className="button button-solid" href="mailto:jeremyadriancacho1@gmail.com">
-            jeremyadriancacho1@gmail.com
+        <div className="contact-bottom">
+          <a className="footer-brand" href="#top" aria-label="Jeremy Adrian Cacho, back to top">
+            JAC<span>.</span>
           </a>
-          <a className="button button-ghost" href="https://github.com/AdiPLV" target="_blank" rel="noreferrer">
-            GitHub
+          <p>Thanks for stopping by.</p>
+          <a className="back-to-top" href="#top">
+            Back to top <span aria-hidden="true">↑</span>
           </a>
-         
         </div>
-      </section>
+      </footer>
     </main>
   );
 }
